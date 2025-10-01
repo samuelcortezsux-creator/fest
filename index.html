@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burger Week La Paz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Contador regresivo
+    function iniciarContador(fechaFin) {
+      const contador = document.getElementById("contador");
+      function actualizar() {
+        const ahora = new Date().getTime();
+        const distancia = fechaFin - ahora;
+        if (distancia < 0) {
+          contador.innerHTML = "🍔 Evento finalizado";
+          return;
+        }
+        const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+        const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+        contador.innerHTML = `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+      }
+      setInterval(actualizar, 1000);
+      actualizar();
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      const fechaFin = new Date("Oct 12, 2025 23:59:59").getTime();
+      iniciarContador(fechaFin);
+
+      // Carrusel automático
+      const carrusel = document.getElementById("carrusel");
+      let scrollAmount = 0;
+      function autoScroll() {
+        if (carrusel.scrollWidth - carrusel.clientWidth <= scrollAmount) {
+          scrollAmount = 0;
+        } else {
+          scrollAmount += 300;
+        }
+        carrusel.scrollTo({ left: scrollAmount, behavior: "smooth" });
+      }
+      setInterval(autoScroll, 4000);
+    });
+  </script>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+  <!-- Hero Section -->
+  <section class="relative h-screen flex flex-col items-center justify-center bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1606756790138-95c9b86d62e8');">
+    <div class="bg-black bg-opacity-60 absolute inset-0"></div>
+    <div class="relative text-center z-10 p-6">
+      <h1 class="text-5xl md:text-7xl font-extrabold mb-4">🍔 Burger Week La Paz</h1>
+      <p class="text-xl md:text-2xl mb-6">Del 30 de septiembre al 12 de octubre</p>
+      <div class="text-2xl font-mono bg-yellow-500 text-black inline-block px-4 py-2 rounded-lg mb-6">
+        <span id="contador"></span>
+      </div>
+      <a href="#restaurantes" class="px-6 py-3 bg-yellow-500 text-black font-bold rounded-2xl shadow-lg hover:bg-yellow-400 transition">Explora los restaurantes</a>
+    </div>
+  </section>
+
+  <!-- Carrusel Destacados -->
+  <section class="py-16 px-6 md:px-16 bg-gray-900">
+    <h2 class="text-4xl font-bold text-center mb-10">Hamburguesas Destacadas</h2>
+    <div id="carrusel" class="flex space-x-6 overflow-x-auto scroll-smooth snap-x snap-mandatory">
+      <div class="min-w-[300px] snap-center bg-gray-700 rounded-2xl shadow-lg overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349" class="w-full h-48 object-cover" />
+        <div class="p-4">
+          <h3 class="text-xl font-semibold">Burger Doble Queso</h3>
+        </div>
+      </div>
+      <div class="min-w-[300px] snap-center bg-gray-700 rounded-2xl shadow-lg overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" class="w-full h-48 object-cover" />
+        <div class="p-4">
+          <h3 class="text-xl font-semibold">Smoky BBQ Burger</h3>
+        </div>
+      </div>
+      <div class="min-w-[300px] snap-center bg-gray-700 rounded-2xl shadow-lg overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90" class="w-full h-48 object-cover" />
+        <div class="p-4">
+          <h3 class="text-xl font-semibold">Burger Artesanal</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Restaurantes Section -->
+  <section id="restaurantes" class="py-16 px-6 md:px-16 bg-gray-800">
+    <h2 class="text-4xl font-bold text-center mb-10">Restaurantes participantes</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+      <div class="bg-gray-700 rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349" alt="Restaurante 1" class="w-full h-40 object-cover" />
+        <div class="p-4">
+          <h3 class="text-2xl font-semibold mb-2">The Lucky Llama</h3>
+          <p class="text-gray-300 mb-4">Hamburguesa edición especial con doble carne y salsa artesanal.</p>
+          <button class="w-full bg-yellow-500 text-black font-bold py-2 rounded-lg hover:bg-yellow-400 transition">Ver menú</button>
+        </div>
+      </div>
+      <div class="bg-gray-700 rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" alt="Restaurante 2" class="w-full h-40 object-cover" />
+        <div class="p-4">
+          <h3 class="text-2xl font-semibold mb-2">Smoke & Grill</h3>
+          <p class="text-gray-300 mb-4">Hamburguesa con carne ahumada, queso cheddar y pan brioche.</p>
+          <button class="w-full bg-yellow-500 text-black font-bold py-2 rounded-lg hover:bg-yellow-400 transition">Ver menú</button>
+        </div>
+      </div>
+      <div class="bg-gray-700 rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349" alt="Restaurante 3" class="w-full h-40 object-cover" />
+        <div class="p-4">
+          <h3 class="text-2xl font-semibold mb-2">Hard Rock Café</h3>
+          <p class="text-gray-300 mb-4">Clásico reinventado con salsa barbacoa y aros de cebolla.</p>
+          <button class="w-full bg-yellow-500 text-black font-bold py-2 rounded-lg hover:bg-yellow-400 transition">Ver menú</button>
+        </div>
+      </div>
+      <div class="bg-gray-700 rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition">
+        <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90" alt="Restaurante 4" class="w-full h-40 object-cover" />
+        <div class="p-4">
+          <h3 class="text-2xl font-semibold mb-2">Crafted Burgers</h3>
+          <p class="text-gray-300 mb-4">Hamburguesa artesanal con ingredientes locales y queso fundido.</p>
+          <button class="w-full bg-yellow-500 text-black font-bold py-2 rounded-lg hover:bg-yellow-400 transition">Ver menú</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mapa Section -->
+  <section class="py-16 px-6 md:px-16 bg-gray-900">
+    <h2 class="text-4xl font-bold text-center mb-10">Encuentra tu Burger Week Spot</h2>
+    <div class="w-full h-96 rounded-2xl overflow-hidden shadow-lg">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d122854.61595922558!2d-68.225!3d-16.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915edfcd6d77f63b%3A0x1f44b3c1a4f1e4a1!2sLa%20Paz%2C%20Bolivia!5e0!3m2!1ses!2sbo!4v1699999999999" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+  <!-- Registro Section -->
+  <section class="py-16 px-6 md:px-16 bg-gray-800">
+    <h2 class="text-4xl font-bold text-center mb-10">Regístrate y no te pierdas Burger Week</h2>
+    <form class="max-w-xl mx-auto bg-gray-700 p-8 rounded-2xl shadow-lg space-y-4">
+      <div>
+        <label class="block mb-2 font-semibold">Nombre</label>
+        <input type="text" class="w-full p-3 rounded-lg bg-gray-800 text-white focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Tu nombre" required />
+      </div>
+      <div>
+        <label class="block mb-2 font-semibold">Correo electrónico</label>
+        <input type="email" class="w-full p-3 rounded-lg bg-gray-800 text-white focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="ejemplo@mail.com" required />
+      </div>
+      <div>
+        <label class="block mb-2 font-semibold">Teléfono</label>
+        <input type="tel" class="w-full p-3 rounded-lg bg-gray-800 text-white focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="77777777" />
+      </div>
+      <button type="submit" class="w-full bg-yellow-500 text-black font-bold py-3 rounded-lg hover:bg-yellow-400 transition">Registrarme</button>
+    </form>
+  </section>
+</body>
+</html>
